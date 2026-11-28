@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script id="theme-init">try{if(localStorage.getItem("mm-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manasse Mahunda</title>
@@ -299,6 +301,51 @@ html.cs-lock { overflow: hidden; }
 .wk-extra { display: none; margin-top: 28px; }
 .wk-extra.is-shown { display: block; animation: csIn .5s cubic-bezier(.2,.8,.2,1); }
 .wk-extra p { text-align: center; color: #B8C6DD; font-size: 15px; line-height: 1.7; margin: 8px 0 0; }
+
+/* ===== Theme switch (dark default, light optional) ===== */
+.nav-r { display: flex; align-items: center; gap: 10px; }
+.theme-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; padding: 0; background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--fg); cursor: pointer; transition: transform .3s, background .3s, border-color .3s; }
+.theme-btn:hover { transform: rotate(18deg) scale(1.06); border-color: var(--glow); }
+.theme-btn svg { width: 20px; height: 20px; display: block; }
+.theme-btn .t-sun { display: none; }
+html[data-theme="light"] .theme-btn .t-sun { display: block; }
+html[data-theme="light"] .theme-btn .t-moon { display: none; }
+body { transition: background-color .35s, color .35s; }
+@media (max-width: 520px) { .nav-r { gap: 8px; } .theme-btn { width: 38px; height: 38px; } .theme-btn svg { width: 18px; height: 18px; } }
+
+html[data-theme="light"] {
+  --ink: #F4F7FC; --bg: #F4F7FC; --bg-2: #E9EFFA;
+  --fg: #0A1226; --fg-dim: #3A4863; --fg-mute: #66748E;
+  --line: rgba(10,25,60,.13); --glass: rgba(255,255,255,.78); --glass-line: rgba(20,85,181,.22);
+  color-scheme: light;
+}
+html[data-theme="light"] .hero { background: radial-gradient(60% 70% at 18% 38%, rgba(20,85,181,.38) 0%, rgba(20,85,181,0) 62%), radial-gradient(70% 80% at 30% 45%, rgba(110,160,235,.35) 0%, rgba(110,160,235,0) 70%), linear-gradient(120deg, #DCE8FC 0%, #F4F7FC 60%, #FFFFFF 100%); }
+html[data-theme="light"] .hero::after { background: radial-gradient(90% 60% at 50% 110%, rgba(244,247,252,.9), transparent 70%); }
+html[data-theme="light"] .grain { opacity: .08; }
+html[data-theme="light"] .card { box-shadow: 0 30px 60px -34px rgba(10,30,80,.35); }
+html[data-theme="light"] .curtain { background: var(--bg); box-shadow: 0 -30px 70px rgba(10,30,80,.18), 0 -1px 0 rgba(10,30,80,.1); }
+html[data-theme="light"] .step { background: linear-gradient(160deg, rgba(20,85,181,.12), rgba(255,255,255,.6)); }
+html[data-theme="light"] .cork { background-color: #E6ECF8; background-image: radial-gradient(rgba(10,30,80,.18) 1.3px, transparent 1.5px); box-shadow: inset 0 0 90px rgba(20,60,140,.12); }
+html[data-theme="light"] .sticky { box-shadow: 0 16px 24px -14px rgba(10,30,80,.45), 0 2px 4px rgba(10,30,80,.15); }
+html[data-theme="light"] .reach > div { background: rgba(255,255,255,.8); }
+html[data-theme="light"] .foot { background: #E9EFFA; }
+html[data-theme="light"] .f-soc a, html[data-theme="light"] .foot .f-bottom .f-soc a { background: #fff; color: var(--fg); box-shadow: inset 0 1px 0 #fff, 0 6px 16px -8px rgba(10,30,80,.3); }
+html[data-theme="light"] .foot .f-cols h4, html[data-theme="light"] .foot .f-addr { color: var(--fg); }
+html[data-theme="light"] .foot .f-rule { background: rgba(10,25,60,.14); }
+html[data-theme="light"] .giant { background: linear-gradient(180deg, rgba(20,85,181,.35) 0%, rgba(20,85,181,.08) 55%, rgba(20,85,181,0) 100%); -webkit-background-clip: text; background-clip: text; }
+html[data-theme="light"] .stat .num { color: var(--fg); }
+html[data-theme="light"] .stat .chip b { color: var(--fg); }
+html[data-theme="light"] .cert-feature, html[data-theme="light"] .ccard { background: #fff; }
+html[data-theme="light"] .cert-feature .view { color: #fff; }
+html[data-theme="light"] .cert .by, html[data-theme="light"] .cinfo .by, html[data-theme="light"] .cvnote, html[data-theme="light"] .xp .where, html[data-theme="light"] .xp .co span, html[data-theme="light"] .xp .about-co, html[data-theme="light"] .pmeta p, html[data-theme="light"] .wk-extra p { color: var(--fg-dim); }
+html[data-theme="light"] .wk-more { border-color: rgba(10,25,60,.3); color: var(--fg); }
+html[data-theme="light"] .wk-more:hover { color: #fff; }
+html[data-theme="light"] .pcard .pimg { box-shadow: 0 30px 60px -34px rgba(10,30,80,.5); }
+html[data-theme="light"] .noteform { box-shadow: 0 20px 40px -24px rgba(10,30,80,.4); }
+html[data-theme="light"] .foot .f-cols a, html[data-theme="light"] .foot .f-cols span, html[data-theme="light"] .foot .f-bottom .f-copy { color: var(--fg-dim); }
+html[data-theme="light"] .foot .f-cols a:hover { color: var(--glow); }
+html[data-theme="light"] .foot .f-bottom .f-soc a { background: #0A1226; color: #fff; box-shadow: none; }
+html[data-theme="light"] .foot .f-bottom .f-soc a:hover { background: var(--glow); }
 </style>
 </head>
 <body class="intro-on">
@@ -319,7 +366,8 @@ html.cs-lock { overflow: hidden; }
   <nav class="pill" aria-label="Primary">
     <a href="#work">Work</a><a href="#about">About</a><a href="#experience">CV</a><a href="#process">Process</a><a href="#contact">Contact</a>
   </nav>
-  <a class="open" href="#contact"><i></i>Open to work</a>
+  <div class="nav-r"><button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light mode" aria-pressed="false"><svg class="t-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="t-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button>
+  <a class="open" href="#contact"><i></i>Open to work</a></div>
 </header>
 
 <main id="top">
@@ -1017,6 +1065,22 @@ window.NOTES_CFG = { url: "https://touowqlcfbgdgomuuziz.supabase.co", key: "sb_p
     x.classList.toggle("is-shown", show); b.setAttribute("aria-expanded", show ? "true" : "false");
     b.firstChild.nodeValue = show ? "Less " : "More ";
     if (show) try { x.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+  });
+})();
+</script>
+<script id="theme-js">
+(function () {
+  var root = document.documentElement, btn = document.getElementById("themeBtn"); if (!btn) return;
+  function apply(t) {
+    if (t === "light") root.setAttribute("data-theme", "light"); else root.removeAttribute("data-theme");
+    btn.setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
+    btn.setAttribute("aria-pressed", t === "light" ? "true" : "false");
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t === "light" ? "#F4F7FC" : "#000000");
+  }
+  apply(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+  btn.addEventListener("click", function () {
+    var t = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    apply(t); try { localStorage.setItem("mm-theme", t); } catch (e) {}
   });
 })();
 </script>
